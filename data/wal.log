@@ -1,0 +1,9 @@
+{"op":"SET","key":"greeting","value":"hello world","expires_at":1797947882192102300}
+{"op":"SET","key":"Sagar","value":"I m Sagar ATtri","expires_at":1797947932414950400}
+{"op":"SET","key":"one","value":"Hello one"}
+{"op":"SET","key":"two","value":"what is this","expires_at":1798034067383797300}
+{"op":"SET","key":"3","value":"hvjhv","expires_at":1798034355098873900}
+{"op":"SET","key":"sagar","value":"I m Sagar ATtri","expires_at":1798034429461744800}
+{"op":"DEL","key":"one"}
+{"op":"SET","key":"sagar","value":" hiii","expires_at":1798034654664604700}
+{"op":"SET","key":"two","value":"thbdb","expires_at":1798036481422353700}

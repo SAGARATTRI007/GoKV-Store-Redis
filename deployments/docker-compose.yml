@@ -1,0 +1,56 @@
+services:
+  gokv-1:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    container_name: gokv-1
+    command:
+      - -node-id=node-1
+      - -addr=:6379
+      - -raft-addr=:7000
+      - -peers=http://gokv-2:7000,http://gokv-3:7000
+      - -data-dir=/data
+    ports:
+      - "6379:6379"
+      - "7001:7000"
+    volumes:
+      - gokv-1-data:/data
+
+  gokv-2:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    container_name: gokv-2
+    command:
+      - -node-id=node-2
+      - -addr=:6379
+      - -raft-addr=:7000
+      - -peers=http://gokv-1:7000,http://gokv-3:7000
+      - -data-dir=/data
+    ports:
+      - "6380:6379"
+      - "7002:7000"
+    volumes:
+      - gokv-2-data:/data
+
+  gokv-3:
+    build:
+      context: ..
+      dockerfile: deployments/Dockerfile
+    container_name: gokv-3
+    command:
+      - -node-id=node-3
+      - -addr=:6379
+      - -raft-addr=:7000
+      - -peers=http://gokv-1:7000,http://gokv-2:7000
+      - -data-dir=/data
+    ports:
+      - "6381:6379"
+      - "7003:7000"
+    volumes:
+      - gokv-3-data:/data
+
+volumes:
+  gokv-1-data:
+  gokv-2-data:
+  gokv-3-data:

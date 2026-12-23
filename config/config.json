@@ -1,0 +1,9 @@
+{
+  "node_id": "node-1",
+  "tcp_addr": ":6379",
+  "raft_addr": ":7000",
+  "peers": [],
+  "data_dir": "./data",
+  "ttl_interval": "1s",
+  "snapshot_interval": "30s"
+}
